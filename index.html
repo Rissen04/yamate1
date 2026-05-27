@@ -1,0 +1,49 @@
+import sys
+
+# 山手線の全30駅リスト（漢字表記）
+YAMANOTE_STATIONS = {
+    "大崎", "品川", "高輪ゲートウェイ", "田町", "浜松町", 
+    "新橋", "有楽町", "東京", "神田", "秋葉原", 
+    "御徒町", "上野", "鶯谷", "日暮里", "西日暮里", 
+    "田端", "駒込", "巣鴨", "大塚", "池袋", 
+    "目白", "高田馬場", "新大久保", "新宿", "代々木", 
+    "原宿", "渋谷", "恵比寿", "目黒", "五反田"
+}
+
+def play_game():
+    correct_answers = set()
+    total_stations = len(YAMANOTE_STATIONS)
+    
+    print("=" * 40)
+    print(" 🚃 山手線 駅名当てクイズ 🚃 ")
+    print(f" 全{total_stations}駅をすべて当ててください！")
+    print(" ※途中でやめる場合は 'exit' と入力してください。")
+    print("=" * 40)
+    
+    while len(correct_answers) < total_stations:
+        remaining = total_stations - len(correct_answers)
+        print(f"\n現在の正解数: {len(correct_answers)} / {total_stations} (残り {remaining} 駅)")
+        
+        # ユーザー入力
+        user_input = input("駅名を入力してください: ").strip()
+        
+        # 終了コマンドのチェック
+        if user_input.lower() == 'exit':
+            print("\nゲームを終了します。お疲れ様でした！")
+            break
+            
+        # 正誤判定
+        if user_input in correct_answers:
+            print("💡 その駅はすでに正解しています！")
+        elif user_input in YAMANOTE_STATIONS:
+            print("✨ 正解です！")
+            correct_answers.add(user_input)
+        else:
+            print("❌ 山手線にその駅名はないか、漢字が間違っている可能性があります。")
+            
+    # 全問正解時の演出
+    if len(correct_answers) == total_stations:
+        print("\n🎉🎉🎉 おめでとうございます！全30駅コンプリートです！ 🎉🎉🎉")
+
+if __name__ == "__main__":
+    play_game()
